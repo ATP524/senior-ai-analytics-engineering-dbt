@@ -1,0 +1,17 @@
+# The ticketing system: ticket sales and gate entry.
+# Its raw tables live in a shared, read-only schema. Models read them with source().
+sources:
+  - name: ticketing
+    description: The ticket sales platform and the gate entry system.
+    schema: FESTIVAL_TICKETING
+    tables:
+      - name: festivals
+        description: One row per festival edition (a festival brand in a given year).
+      - name: ticket_types
+        description: One row per ticket tier sold for a festival edition.
+      - name: customers
+        description: One row per customer account.
+      - name: ticket_orders
+        description: One row per ticket order. An order can contain several tickets of one type.
+      - name: check_ins
+        description: One row per ticket per festival day, recorded the first time the ticket enters.

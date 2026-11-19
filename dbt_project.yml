@@ -1,0 +1,13 @@
+name: encore_live
+version: "1.0.0"
+profile: encore_live
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  encore_live:
+    staging:
+      +materialized: view

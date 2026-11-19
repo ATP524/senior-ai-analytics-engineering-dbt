@@ -1,0 +1,19 @@
+# Copy this file to profiles.yml (same folder) and fill in your own values.
+# profiles.yml is git-ignored: it never leaves your machine.
+#
+# We connect to Snowflake with a key pair. Keep your private key file (rsa_key.p8) OUTSIDE this
+# project folder, for example in your home folder, and never commit it or share it.
+encore_live:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <snowflake_account>
+      user: <your_snowflake_user>
+      private_key_path: </full/path/to/rsa_key.p8>      # the full path, not a relative one
+      private_key_passphrase: "<your_passphrase>"       # keep the quotes, also when it is only digits
+      role: <role>
+      warehouse: <warehouse>
+      database: <database>
+      schema: <your_snowflake_user>   # your personal schema. Use your Snowflake username, the same schema you used earlier in the bootcamp
+      threads: 4

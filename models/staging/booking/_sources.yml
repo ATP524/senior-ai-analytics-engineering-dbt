@@ -1,0 +1,11 @@
+# The booking system: artists and their performances.
+# Its raw tables live in a shared, read-only schema. Models read them with source().
+sources:
+  - name: booking
+    description: The artist booking and scheduling tool.
+    schema: FESTIVAL_BOOKING
+    tables:
+      - name: artists
+        description: One row per artist.
+      - name: performances
+        description: One row per scheduled performance (artist, stage, time slot).

@@ -1,0 +1,18 @@
+target/
+dbt_packages/
+logs/
+profiles.yml
+.env
+.user.yml
+.DS_Store
+dbt_internal_packages/
+
+# Snowflake key pair. Keep your key outside this folder; this is only a safety net.
+*.p8
+*.pem
+*.pub
+rsa_key*
+
+# Local settings of AI assistants: they hold paths of your own computer.
+.mcp.json
+.claude/settings.local.json
