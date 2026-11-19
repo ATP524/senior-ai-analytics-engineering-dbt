@@ -3,19 +3,19 @@
 
 with orders as (
 
-    select * from {{ ref('stg_ticketing__ticket_orders') }}
+    select * from {{ ref('fct_ticket_orders') }}
 
 ),
 
 festivals as (
 
-    select * from {{ ref('stg_ticketing__festivals') }}
+    select * from {{ ref('dim_festivals') }}
 
 ),
 
 ticket_types as (
 
-    select * from {{ ref('stg_ticketing__ticket_types') }}
+    select * from {{ ref('dim_ticket_types') }}
 
 )
 

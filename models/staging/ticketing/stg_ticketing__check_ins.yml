@@ -1,0 +1,9 @@
+models:
+  - name: stg_ticketing__check_ins
+    description: One row per ticket per festival day, recorded the first time the ticket enters.
+    columns:
+      - name: check_in_id
+        description: Identifier of the gate entry.
+        data_tests:
+          - unique
+          - not_null

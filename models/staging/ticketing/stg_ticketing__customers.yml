@@ -1,0 +1,17 @@
+models:
+  - name: stg_ticketing__customers
+    description: >
+      One row per customer account. Emails are trimmed and lower-cased, and every spelling of a
+      country is mapped to one 2-letter code.
+    columns:
+      - name: customer_id
+        description: Identifier of the customer account.
+        data_tests:
+          - unique
+          - not_null
+      - name: country
+        description: 2-letter code of the country the customer lives in.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['US', 'CA', 'PT', 'ES', 'UK', 'FR', 'DE', 'MX', 'BR']

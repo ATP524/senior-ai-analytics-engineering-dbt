@@ -1,0 +1,21 @@
+models:
+  - name: dim_customers
+    description: >
+      One row per customer account, with a summary of the customer's ticket orders.
+      A customer is the person who buys, which is not always the person who attends.
+    columns:
+      - name: customer_id
+        description: Identifier of the customer account.
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: Email address, trimmed and lower-cased.
+      - name: country
+        description: 2-letter code of the country the customer lives in.
+      - name: first_ordered_at
+        description: When the customer placed their first ticket order, of any status.
+      - name: number_of_orders
+        description: Number of ticket orders the customer placed, of any status.
+      - name: festival_editions_ordered
+        description: Number of different festival editions the customer ordered tickets for.

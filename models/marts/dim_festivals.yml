@@ -1,0 +1,19 @@
+models:
+  - name: dim_festivals
+    description: One row per festival edition (a festival brand in a given year).
+    columns:
+      - name: festival_id
+        description: Identifier of the festival edition.
+        data_tests:
+          - unique
+          - not_null
+      - name: festival_name
+        description: The festival brand, for example "Tidal Bloom". The same name appears once per year.
+      - name: edition_year
+        description: Year of the edition.
+      - name: festival_edition
+        description: Brand and year together, for example "Tidal Bloom 2026".
+        data_tests:
+          - unique
+      - name: daily_capacity
+        description: Maximum number of people allowed on site per day.

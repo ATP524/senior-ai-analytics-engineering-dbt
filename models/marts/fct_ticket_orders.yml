@@ -1,0 +1,59 @@
+models:
+  - name: fct_ticket_orders
+    description: >
+      Ticket orders. Grain: one row per order. An order is for one ticket type and can contain
+      several tickets. Orders of every status are here; filter on order_status when you need revenue.
+    columns:
+      - name: order_id
+        description: Identifier of the order.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: The customer who placed the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: festival_id
+        description: The festival edition the tickets are for.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: ticket_type_id
+        description: The ticket tier that was bought.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ticket_types')
+                field: ticket_type_id
+      - name: order_status
+        description: completed, refunded or cancelled. Only completed orders are revenue.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'refunded', 'cancelled']
+      - name: sales_channel
+        description: Where the order was placed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['web', 'app', 'partner', 'box_office']
+      - name: discount_code
+        description: Discount applied to the order. Empty when the order had no discount.
+      - name: days_before_festival
+        description: Number of days between the order and the first day of the festival.
+      - name: quantity
+        description: Number of tickets in the order.
+        data_tests:
+          - not_null
+      - name: total_amount
+        description: What the customer paid for the whole order, in dollars, after any discount.
+        data_tests:
+          - not_null

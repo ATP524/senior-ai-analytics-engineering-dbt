@@ -1,0 +1,9 @@
+models:
+  - name: ticket_revenue_by_festival
+    description: >
+      Ticket revenue per festival edition, completed orders only. Grain: one row per festival edition.
+    columns:
+      - name: ticket_revenue
+        description: Sum of total_amount of completed orders, in dollars.
+      - name: vip_ticket_revenue
+        description: The part of ticket_revenue that came from VIP tickets.

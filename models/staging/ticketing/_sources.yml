@@ -7,11 +7,44 @@ sources:
     tables:
       - name: festivals
         description: One row per festival edition (a festival brand in a given year).
+        columns:
+          - name: festival_id
+            data_tests:
+              - unique
+              - not_null
+
       - name: ticket_types
         description: One row per ticket tier sold for a festival edition.
+        columns:
+          - name: ticket_type_id
+            data_tests:
+              - unique
+              - not_null
+
       - name: customers
         description: One row per customer account.
+        columns:
+          - name: customer_id
+            data_tests:
+              - unique
+              - not_null
+
       - name: ticket_orders
         description: One row per ticket order. An order can contain several tickets of one type.
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+              # We know this one fails: some orders were loaded twice. stg_ticketing__ticket_orders removes
+              # the duplicates, so here we only want a warning, not a failed build.
+              - unique:
+                  config:
+                    severity: warn
+
       - name: check_ins
         description: One row per ticket per festival day, recorded the first time the ticket enters.
+        columns:
+          - name: check_in_id
+            data_tests:
+              - unique
+              - not_null

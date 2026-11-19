@@ -1,0 +1,15 @@
+models:
+  - name: stg_ticketing__ticket_types
+    description: One row per ticket tier sold for a festival edition. Price converted from cents to dollars.
+    columns:
+      - name: ticket_type_id
+        description: Identifier of the ticket tier.
+        data_tests:
+          - unique
+          - not_null
+      - name: access_level
+        description: Area the ticket gives access to.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['general', 'vip']

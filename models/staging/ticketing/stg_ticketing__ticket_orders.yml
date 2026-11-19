@@ -1,0 +1,27 @@
+models:
+  - name: stg_ticketing__ticket_orders
+    description: >
+      One row per ticket order. Double-loaded rows are removed, the amount is converted from cents
+      to dollars and the status is lower-cased.
+    columns:
+      - name: order_id
+        description: Identifier of the order.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: The customer who placed the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ticketing__customers')
+                field: customer_id
+      - name: order_status
+        description: completed, refunded or cancelled.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'refunded', 'cancelled']
+      - name: total_amount
+        description: What the customer paid for the whole order, in dollars, after any discount.

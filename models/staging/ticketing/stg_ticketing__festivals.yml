@@ -1,0 +1,9 @@
+models:
+  - name: stg_ticketing__festivals
+    description: One row per festival edition. Same content as the raw table.
+    columns:
+      - name: festival_id
+        description: Identifier of the festival edition (a festival brand in a given year).
+        data_tests:
+          - unique
+          - not_null

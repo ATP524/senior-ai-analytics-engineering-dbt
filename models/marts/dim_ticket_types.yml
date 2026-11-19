@@ -1,0 +1,23 @@
+models:
+  - name: dim_ticket_types
+    description: One row per ticket tier sold for a festival edition.
+    columns:
+      - name: ticket_type_id
+        description: Identifier of the ticket tier.
+        data_tests:
+          - unique
+          - not_null
+      - name: festival_id
+        description: The festival edition the tier belongs to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: access_level
+        description: general or vip.
+      - name: price
+        description: List price of one ticket in dollars, before any discount.
+      - name: is_day_pass
+        description: True when the ticket is valid for a single day.
