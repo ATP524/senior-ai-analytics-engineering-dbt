@@ -11,3 +11,5 @@ models:
   encore_live:
     staging:
       +materialized: view
+    marts:
+      +materialized: table
