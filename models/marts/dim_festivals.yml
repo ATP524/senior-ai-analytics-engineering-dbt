@@ -1,19 +1,38 @@
 models:
   - name: dim_festivals
     description: One row per festival edition (a festival brand in a given year).
+    semantic_model:
+      enabled: true
     columns:
       - name: festival_id
+        entity:
+          type: primary
+          name: festival
         description: Identifier of the festival edition.
         data_tests:
           - unique
           - not_null
       - name: festival_name
+        dimension:
+          type: categorical
         description: The festival brand, for example "Tidal Bloom". The same name appears once per year.
       - name: edition_year
+        dimension:
+          type: categorical
         description: Year of the edition.
       - name: festival_edition
+        dimension:
+          type: categorical
         description: Brand and year together, for example "Tidal Bloom 2026".
         data_tests:
           - unique
       - name: daily_capacity
         description: Maximum number of people allowed on site per day.
+      - name: city
+        description: City where the festival takes place.
+        dimension:
+          type: categorical
+      - name: country
+        description: Country where the festival takes place, as a 2-letter code.
+        dimension:
+          type: categorical

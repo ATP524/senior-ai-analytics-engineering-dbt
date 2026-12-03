@@ -3,13 +3,22 @@ models:
     description: >
       Ticket orders. Grain: one row per order. An order is for one ticket type and can contain
       several tickets. Orders of every status are here; filter on order_status when you need revenue.
+    semantic_model:
+      enabled: true
+    agg_time_dimension: ordered_at
     columns:
       - name: order_id
+        entity:
+          type: primary
+          name: ticket_order
         description: Identifier of the order.
         data_tests:
           - unique
           - not_null
       - name: customer_id
+        entity:
+          type: foreign
+          name: customer
         description: The customer who placed the order.
         data_tests:
           - not_null
@@ -18,6 +27,9 @@ models:
                 to: ref('dim_customers')
                 field: customer_id
       - name: festival_id
+        entity:
+          type: foreign
+          name: festival
         description: The festival edition the tickets are for.
         data_tests:
           - not_null
@@ -34,12 +46,16 @@ models:
                 to: ref('dim_ticket_types')
                 field: ticket_type_id
       - name: order_status
+        dimension:
+          type: categorical
         description: completed, refunded or cancelled. Only completed orders are revenue.
         data_tests:
           - accepted_values:
               arguments:
                 values: ['completed', 'refunded', 'cancelled']
       - name: sales_channel
+        dimension:
+          type: categorical
         description: Where the order was placed.
         data_tests:
           - accepted_values:
@@ -57,3 +73,30 @@ models:
         description: What the customer paid for the whole order, in dollars, after any discount.
         data_tests:
           - not_null
+      - name: ordered_at
+        description: When the order was placed.
+        granularity: day
+        dimension:
+          type: time
+    metrics:
+      - name: ticket_revenue
+        label: Ticket revenue
+        description: Money from completed ticket orders, in dollars. Refunded and cancelled orders are not revenue.
+        type: simple
+        agg: sum
+        expr: total_amount
+        filter: "{{ Dimension('ticket_order__order_status') }} = 'completed'"
+      - name: tickets_sold
+        label: Tickets sold
+        description: Number of tickets in completed orders.
+        type: simple
+        agg: sum
+        expr: quantity
+        filter: "{{ Dimension('ticket_order__order_status') }} = 'completed'"
+      - name: completed_ticket_orders
+        label: Completed ticket orders
+        description: Number of completed ticket orders.
+        type: simple
+        agg: count_distinct
+        expr: order_id
+        filter: "{{ Dimension('ticket_order__order_status') }} = 'completed'"

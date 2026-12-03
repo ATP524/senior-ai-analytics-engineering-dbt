@@ -1,0 +1,8 @@
+# Metrics built from other metrics.
+metrics:
+  - name: average_order_value
+    label: Average order value
+    description: Ticket revenue divided by the number of completed ticket orders, in dollars.
+    type: ratio
+    numerator: ticket_revenue
+    denominator: completed_ticket_orders

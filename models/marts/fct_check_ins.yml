@@ -3,8 +3,14 @@ models:
     description: >
       Gate entries. Grain: one row per ticket per festival day, recorded the first time that
       ticket entered on that day. A 3-day ticket has up to three rows.
+    semantic_model:
+      enabled: true
+    agg_time_dimension: festival_date
     columns:
       - name: check_in_id
+        entity:
+          type: primary
+          name: check_in
         description: Identifier of the gate entry.
         data_tests:
           - unique
@@ -20,6 +26,9 @@ models:
       - name: ticket_number
         description: Position of the ticket inside its order (1, 2, 3...).
       - name: festival_id
+        entity:
+          type: foreign
+          name: festival
         description: The festival edition.
         data_tests:
           - not_null
@@ -30,6 +39,18 @@ models:
       - name: customer_id
         description: The customer who bought the ticket. Not always the person at the gate.
       - name: festival_date
+        granularity: day
+        dimension:
+          type: time
         description: The festival day the entry counts for.
       - name: gate
+        dimension:
+          type: categorical
         description: Gate where the ticket was scanned.
+    metrics:
+      - name: attendance
+        label: Attendance
+        description: Number of tickets that entered, counted once per festival day. A 3-day ticket used on all three days counts 3.
+        type: simple
+        agg: count
+        expr: check_in_id

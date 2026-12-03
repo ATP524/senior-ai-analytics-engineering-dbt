@@ -1,0 +1,5 @@
+# Packages are other people's dbt code (macros, tests, materializations). Install them with: dbt deps
+packages:
+  # Adds the materialization "semantic_view", used by models/marts/sv_ticket_sales.sql
+  - package: Snowflake-Labs/dbt_semantic_view
+    version: 1.0.6

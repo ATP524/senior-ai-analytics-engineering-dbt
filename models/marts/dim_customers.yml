@@ -3,8 +3,13 @@ models:
     description: >
       One row per customer account, with a summary of the customer's ticket orders.
       A customer is the person who buys, which is not always the person who attends.
+    semantic_model:
+      enabled: true
     columns:
       - name: customer_id
+        entity:
+          type: primary
+          name: customer
         description: Identifier of the customer account.
         data_tests:
           - unique
@@ -12,6 +17,8 @@ models:
       - name: email
         description: Email address, trimmed and lower-cased.
       - name: country
+        dimension:
+          type: categorical
         description: 2-letter code of the country the customer lives in.
       - name: first_ordered_at
         description: When the customer placed their first ticket order, of any status.

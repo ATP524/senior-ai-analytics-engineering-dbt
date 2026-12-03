@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dbt": {
+      "command": "uvx",
+      "args": ["dbt-mcp"],
+      "env": {
+        "DBT_PROJECT_DIR": "/full/path/to/senior-ai-analytics-engineering-dbt",
+        "DBT_PATH": "/full/path/to/dbt"
+      }
+    }
+  }
+}

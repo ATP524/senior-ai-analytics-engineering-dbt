@@ -1,0 +1,9 @@
+models:
+  - name: time_spine_daily
+    description: One row per day, 2024 to 2027. Used by MetricFlow to group metrics by time.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: The day.
+        granularity: day
