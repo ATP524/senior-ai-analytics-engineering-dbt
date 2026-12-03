@@ -1,0 +1,23 @@
+models:
+  - name: stg_cashless__purchases
+    description: >
+      One row per cashless purchase. Test-terminal rows and rows with a negative amount are removed,
+      the amount is converted from cents to dollars and the status is lower-cased.
+    columns:
+      - name: purchase_id
+        description: Identifier of the purchase.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: The customer the wristband is registered to. NULL when it was never registered.
+      - name: payment_status
+        description: completed or refunded.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'refunded']
+      - name: amount
+        description: Value of the purchase in dollars.
+        data_tests:
+          - not_null

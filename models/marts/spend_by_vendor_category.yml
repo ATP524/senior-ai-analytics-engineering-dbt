@@ -1,0 +1,12 @@
+models:
+  - name: spend_by_vendor_category
+    description: >
+      Cashless spend per festival edition and vendor category, completed purchases only.
+      Grain: one row per festival edition per vendor category.
+    columns:
+      - name: vendor_category
+        description: food, drinks, merch, services, or "unknown" when the vendor is missing from the vendors table.
+      - name: purchases
+        description: Number of completed purchases.
+      - name: total_spend
+        description: Sum of the amount of completed purchases, in dollars.

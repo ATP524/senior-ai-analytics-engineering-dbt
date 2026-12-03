@@ -1,0 +1,30 @@
+models:
+  - name: dim_vendors
+    description: >
+      Vendors selling on site. Grain: one row per vendor per festival edition. A vendor that
+      comes back the next year gets a new vendor_id.
+    columns:
+      - name: vendor_id
+        description: Identifier of a vendor at one festival edition.
+        data_tests:
+          - unique
+          - not_null
+      - name: festival_id
+        description: The festival edition the vendor sold at.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: vendor_name
+        description: Name of the vendor.
+      - name: vendor_category
+        description: food, drinks, merch or services.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['food', 'drinks', 'merch', 'services']
+      - name: commission_rate
+        description: Share of each sale that Encore Live keeps (0.15 means 15%).

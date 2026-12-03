@@ -1,0 +1,34 @@
+# The cashless system: wristband payments at the vendors on site.
+# Its raw tables live in a shared, read-only schema. Models read them with source().
+sources:
+  - name: cashless
+    description: The cashless wristband payment system used by vendors on site.
+    schema: FESTIVAL_CASHLESS
+    tables:
+      - name: vendors
+        description: One row per vendor per festival edition (food, drinks, merch, services).
+        columns:
+          - name: vendor_id
+            data_tests:
+              - unique
+              - not_null
+          - name: festival_id
+            data_tests:
+              - not_null
+
+      - name: purchases
+        description: One row per cashless wristband purchase made at a vendor.
+        columns:
+          - name: purchase_id
+            data_tests:
+              - unique
+              - not_null
+          - name: vendor_id
+            data_tests:
+              - not_null
+          - name: amount_cents
+            data_tests:
+              - not_null
+          - name: purchased_at
+            data_tests:
+              - not_null

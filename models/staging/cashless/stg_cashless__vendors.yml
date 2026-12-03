@@ -1,0 +1,19 @@
+models:
+  - name: stg_cashless__vendors
+    description: >
+      One row per vendor per festival edition. The category is trimmed and lower-cased.
+      The same vendor name at two editions is two rows with two vendor_ids.
+    columns:
+      - name: vendor_id
+        description: Identifier of a vendor at one festival edition.
+        data_tests:
+          - unique
+          - not_null
+      - name: vendor_category
+        description: food, drinks, merch or services.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['food', 'drinks', 'merch', 'services']
+      - name: commission_rate
+        description: Share of each sale that Encore Live keeps (0.15 means 15%).

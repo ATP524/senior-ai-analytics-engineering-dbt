@@ -1,0 +1,61 @@
+models:
+  - name: fct_purchases
+    description: >
+      Cashless purchases. Grain: one row per purchase (one tap of a wristband on a vendor terminal).
+      Test-terminal rows and negative amounts are excluded. Completed and refunded purchases are
+      both here; filter on payment_status when you need spend.
+    columns:
+      - name: purchase_id
+        description: Identifier of the purchase.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: >
+          The customer the wristband is registered to. NULL when the wristband was never registered
+          (about 2% of purchases). These rows are kept because the money was really spent, so this
+          column has no not_null test.
+        data_tests:
+          # The relationships test ignores NULLs: it only checks the values that are filled in.
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: vendor_id
+        description: >
+          The vendor that sold. About 0.1% of purchases point to a vendor_id (99001 to 99009) that
+          is missing from the vendors table. They are kept, and reported under the category "unknown".
+        data_tests:
+          - not_null
+          # Known problem in the source: 9 vendors are missing from the vendors table.
+          # We keep the purchases (the money is real), so this is a warning, not an error.
+          - relationships:
+              arguments:
+                to: ref('dim_vendors')
+                field: vendor_id
+              config:
+                severity: warn
+      - name: festival_id
+        description: The festival edition where the purchase happened.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: payment_status
+        description: completed or refunded. Only completed purchases are spend.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'refunded']
+      - name: purchased_at
+        description: When the wristband was tapped on the terminal.
+        data_tests:
+          - not_null
+      - name: synced_at
+        description: When the terminal sent the purchase to the central system. Can be hours or days later.
+      - name: amount
+        description: Value of the purchase in dollars.
+        data_tests:
+          - not_null
