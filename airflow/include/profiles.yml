@@ -1,0 +1,18 @@
+# The profile dbt uses INSIDE the Airflow container. No secrets here: everything comes from
+# environment variables (see docker-compose.override.yml).
+#
+# This is the "production" target: a different schema from the one you develop in.
+encore_live:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: /usr/local/airflow/keys/rsa_key.p8
+      private_key_passphrase: "{{ env_var('PRIVATE_KEY_PASSPHRASE') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      schema: "{{ env_var('DBT_PROD_SCHEMA') }}"
+      threads: 4

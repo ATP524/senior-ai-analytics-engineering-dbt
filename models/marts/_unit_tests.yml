@@ -1,0 +1,21 @@
+# Unit tests check the LOGIC of a model with a few rows we write by hand.
+# They do not read the real tables. `dbt build` runs them before it builds the model,
+# and skips the model if one fails.
+unit_tests:
+  - name: daily_spend_counts_completed_purchases_only
+    description: Refunded purchases are not spend. Day 1 is the first day of the festival.
+    model: daily_cashless_spend
+    given:
+      - input: ref('dim_festivals')
+        rows:
+          - {festival_id: 1, festival_name: Desert Echo, edition_year: 2025, start_date: 2025-05-16}
+      - input: ref('fct_purchases')
+        rows:
+          - {purchase_id: 1, festival_id: 1, payment_status: completed, purchased_at: 2025-05-16 12:00:00, amount: 10}
+          - {purchase_id: 2, festival_id: 1, payment_status: completed, purchased_at: 2025-05-16 21:30:00, amount: 20}
+          - {purchase_id: 3, festival_id: 1, payment_status: refunded,  purchased_at: 2025-05-16 22:00:00, amount: 50}
+          - {purchase_id: 4, festival_id: 1, payment_status: completed, purchased_at: 2025-05-17 13:00:00, amount: 8}
+    expect:
+      rows:
+        - {purchase_date: 2025-05-16, festival_day: 1, purchases: 2, total_spend: 30, average_purchase: 15}
+        - {purchase_date: 2025-05-17, festival_day: 2, purchases: 1, total_spend: 8, average_purchase: 8}

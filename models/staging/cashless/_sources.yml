@@ -18,6 +18,12 @@ sources:
 
       - name: purchases
         description: One row per cashless wristband purchase made at a vendor.
+        # Freshness: how long ago did the newest row arrive? Check it with `dbt source freshness`.
+        # The festival season is over, so this source is stale today. That is the point of the demo.
+        config:
+          loaded_at_field: synced_at
+          freshness:
+            warn_after: {count: 1, period: day}
         columns:
           - name: purchase_id
             data_tests:

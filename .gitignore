@@ -13,6 +13,9 @@ dbt_internal_packages/
 *.pub
 rsa_key*
 
+# The profile used inside the Airflow container has no secrets, so it is committed.
+!airflow/include/profiles.yml
+
 # Local settings of AI assistants: they hold paths of your own computer.
 .mcp.json
 .claude/settings.local.json

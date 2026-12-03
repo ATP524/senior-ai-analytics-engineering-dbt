@@ -9,6 +9,6 @@ select
     festival_id,
     ticket_type_name,
     access_level,
-    price_cents / 100.0 as price,    -- raw is in cents
+    {{ cents_to_dollars('price_cents') }} as price,    -- raw is in cents
     days_valid
 from source

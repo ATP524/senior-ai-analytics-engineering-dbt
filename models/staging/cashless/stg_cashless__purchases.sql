@@ -11,7 +11,7 @@ select
     festival_id,
     terminal_id,
     lower(payment_status) as payment_status,     -- raw mixes completed / Completed
-    amount_cents / 100.0 as amount,              -- raw is in cents
+    {{ cents_to_dollars('amount_cents') }} as amount,    -- raw is in cents
     purchased_at,
     synced_at
 from source

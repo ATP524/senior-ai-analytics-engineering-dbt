@@ -1,0 +1,32 @@
+models:
+  - name: daily_cashless_spend
+    description: >
+      Cashless spend per festival edition and day, completed purchases only.
+      Grain: one row per festival edition per day.
+    columns:
+      - name: festival_id
+        description: The festival edition.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: purchase_date
+        description: The calendar day of the purchase (festival local time).
+        data_tests:
+          - not_null
+      - name: festival_day
+        description: Day of the festival. 1 is Friday, 2 is Saturday, 3 is Sunday.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
+      - name: purchases
+        description: Number of completed purchases that day.
+      - name: total_spend
+        description: Sum of the amount of completed purchases that day, in dollars.
+        data_tests:
+          - not_null
+      - name: average_purchase
+        description: Average amount of a completed purchase that day, in dollars.

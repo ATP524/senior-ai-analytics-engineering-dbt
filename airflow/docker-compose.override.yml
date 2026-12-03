@@ -1,0 +1,19 @@
+# Extra settings for the local Airflow that `astro dev start` creates.
+#
+# The values come from environment variables of the terminal where you run `astro dev start`,
+# so no secret is written in any file. See README.md in this folder.
+services:
+  scheduler:
+    volumes:
+      # the dbt project (the parent folder of this one)
+      - ../:/usr/local/airflow/encore_live
+      # your Snowflake private key, read-only
+      - ${PRIVATE_KEY_PATH}:/usr/local/airflow/keys/rsa_key.p8:ro
+    environment:
+      SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT}
+      SNOWFLAKE_USER: ${SNOWFLAKE_USER}
+      SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE}
+      SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE}
+      SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE}
+      PRIVATE_KEY_PASSPHRASE: ${PRIVATE_KEY_PASSPHRASE}
+      DBT_PROD_SCHEMA: ${DBT_PROD_SCHEMA}

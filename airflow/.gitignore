@@ -1,0 +1,10 @@
+.env
+.venv
+logs/
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+webserver_config.py
+airflow_settings.yaml
+__pycache__/
+include/dbt_state/

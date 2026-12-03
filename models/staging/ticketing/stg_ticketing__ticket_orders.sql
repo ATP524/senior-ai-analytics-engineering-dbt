@@ -20,7 +20,7 @@ select
     festival_id,
     ticket_type_id,
     quantity,
-    total_amount_cents / 100.0 as total_amount,    -- raw is in cents
+    {{ cents_to_dollars('total_amount_cents') }} as total_amount,    -- raw is in cents
     discount_code,
     lower(order_status) as order_status,           -- raw mixes completed / Completed / COMPLETED
     sales_channel,

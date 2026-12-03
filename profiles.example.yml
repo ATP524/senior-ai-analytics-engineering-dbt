@@ -17,3 +17,17 @@ encore_live:
       database: <database>
       schema: <your_snowflake_user>   # your personal schema. Use your Snowflake username, the same schema you used earlier in the bootcamp
       threads: 4
+
+    # Optional, shown in Class 3: a second target, "prod", that builds into another schema.
+    # Remove the # signs to use it, then run for example:  dbt build --target prod
+    # prod:
+    #   type: snowflake
+    #   account: <snowflake_account>
+    #   user: <your_snowflake_user>
+    #   private_key_path: </full/path/to/rsa_key.p8>
+    #   private_key_passphrase: "<your_passphrase>"
+    #   role: <role>
+    #   warehouse: <warehouse>
+    #   database: <database>
+    #   schema: <your_snowflake_user>_PROD
+    #   threads: 4

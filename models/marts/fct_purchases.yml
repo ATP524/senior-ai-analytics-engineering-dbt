@@ -4,6 +4,7 @@ models:
       Cashless purchases. Grain: one row per purchase (one tap of a wristband on a vendor terminal).
       Test-terminal rows and negative amounts are excluded. Completed and refunded purchases are
       both here; filter on payment_status when you need spend.
+      Built incrementally since Class 3: each run merges the purchases synced in the last 3 days.
     columns:
       - name: purchase_id
         description: Identifier of the purchase.
