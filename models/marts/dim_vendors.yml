@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: dim_vendors
+    description: One row per vendor.
+    columns:
+      - name: vendor_id
+        tests:
+          - unique
+          - not_null
+      - name: vendor_category
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["food", "drinks", "merch", "services"]
+              config:
+                severity: warn

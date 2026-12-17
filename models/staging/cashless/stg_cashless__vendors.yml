@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_cashless__vendors
+    description: >
+      One row per vendor per festival edition. A vendor that sells at two
+      editions has two rows and two different vendor_ids.
+    columns:
+      - name: vendor_id
+        description: Primary key. Unique per vendor per festival edition.
+        tests:
+          - unique
+          - not_null
+      - name: festival_id
+        description: Festival edition. Repeats across vendors.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_ticketing__festivals')
+                field: festival_id
+      - name: vendor_name
+        tests:
+          - not_null
+      - name: vendor_category
+        description: One of food, drinks, merch, services.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["food", "drinks", "merch", "services"]
+              config:
+                severity: warn
+      - name: commission_rate
+        description: Share of each sale the festival keeps.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0.10, 0.12, 0.15, 0.18]
+                quote: false

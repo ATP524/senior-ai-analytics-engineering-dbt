@@ -1,0 +1,29 @@
+# The cashless system:
+# Its RAW TABLES live in a shared, read-only schema. Models read them with source().
+# required content: the database, schema and table names, so {{ source() }} works. common practice is test only the primary key so the source test fails before any model builds onit
+# beneift: catch primary key issues at earliest point in the source before they propagate to models that depend on it
+# option al content: column names and tests, so dbt docs can show them
+version: 2
+
+sources:
+  - name: cashless
+    database: DATAEXPERT_STUDENT
+    schema: FESTIVAL_CASHLESS
+    tables:
+      - name: vendors
+        description: Raw vendors, one row per vendor per festival edition.
+        columns:
+          - name: vendor_id
+            tests:
+              - unique
+              - not_null
+      - name: purchases
+        description: Raw cashless purchases, one row per transaction.
+        columns:
+          - name: purchase_id
+            tests:
+              - unique
+              - not_null
+          - name: amount_cents
+            tests:
+              - not_null

@@ -6,6 +6,8 @@ profiles.yml
 .user.yml
 .DS_Store
 dbt_internal_packages/
+.venv/
+atp_bootcamp_notes.md
 
 # Snowflake key pair. Keep your key outside this folder; this is only a safety net.
 *.p8

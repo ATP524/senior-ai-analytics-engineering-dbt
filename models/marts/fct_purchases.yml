@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: fct_purchases
+    description: One row per purchase, excluding test-terminal transactions.
+    columns:
+      - name: purchase_id
+        tests:
+          - unique
+          - not_null
+      - name: vendor_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vendors')
+                field: vendor_id
+      - name: festival_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_festivals')
+                field: festival_id
+      - name: terminal_id
+        description: Payment terminal that recorded the purchase (T###-##). Test terminal excluded.
+        tests:
+          - not_null

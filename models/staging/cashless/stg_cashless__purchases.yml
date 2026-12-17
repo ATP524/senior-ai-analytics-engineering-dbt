@@ -1,0 +1,64 @@
+# purpose: the models, after staging transformations, that are used to build marts (fact and dimension tables)
+# required content: n/a
+# columns and tests:
+
+version: 2
+
+models:
+  - name: stg_cashless__purchases
+    description: >
+      One row per cashless purchase. vendor_id is repaired from terminal_id
+      when the raw value has no match in vendors (99xxx values); the original
+      is kept in vendor_id_raw. Test-terminal and negative-amount rows are
+      flagged, not removed.
+    columns:
+      - name: purchase_id
+        description: Primary key.
+        tests:
+          - unique
+          - not_null
+      - name: vendor_id
+        description: Valid vendor; falls back to the vendor number in terminal_id (T###-##).
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cashless__vendors')
+                field: vendor_id
+      - name: vendor_id_raw
+        description: Original vendor_id from the source, before repair.
+      - name: is_vendor_id_repaired
+        description: TRUE when vendor_id was replaced using terminal_id.
+      - name: festival_id
+        tests:
+          - not_null
+      - name: amount
+        description: >
+          Purchase amount in dollars (amount_cents / 100.0). Negative raw amounts
+          on completed sales are treated as sign errors and made positive.
+        tests:
+          - not_null
+      - name: is_amount_sign_corrected
+        description: TRUE when the raw amount_cents was negative and its sign was flipped.
+      - name: amount
+        description: Purchase amount in dollars (amount_cents / 10.0).
+        tests:
+          - not_null
+      - name: payment_status
+        description: Lowercased; completed or refunded.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["completed", "refunded"]
+      - name: terminal_id
+        tests:
+          - not_null
+      - name: is_test_terminal
+        description: >
+          TRUE when terminal_id starts with "TEST" (case-insensitive), e.g. TEST-00.
+          Test/diagnostic terminals are excluded from fct_purchases.
+          Rule defined in macros/is_test_terminal.sql.
+      - name: purchased_at
+        tests:
+          - not_null
