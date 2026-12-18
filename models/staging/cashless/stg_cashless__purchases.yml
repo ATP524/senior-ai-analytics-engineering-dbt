@@ -27,6 +27,12 @@ models:
                 field: vendor_id
       - name: vendor_id_raw
         description: Original vendor_id from the source, before repair.
+      # - name: vendor_id_raw
+      #   tests:
+      #     - relationships:
+      #         arguments:
+      #           to: ref('stg_cashless__vendors')
+      #           field: vendor_id
       - name: is_vendor_id_repaired
         description: TRUE when vendor_id was replaced using terminal_id.
       - name: festival_id
