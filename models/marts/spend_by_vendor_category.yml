@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: spend_by_vendor_category
+    description: >
+      Cashless spend per festival edition and vendor category, completed purchases only.
+      Grain: one row per festival edition per vendor category. Built on top of the marts
+      (fct_purchases, dim_vendors) and dim_festivals; refunded purchases are excluded.
+    columns:
+      - name: festival_name
+        description: The festival brand, for example "Tidal Bloom". The same name appears once per year.
+        data_tests:
+          - not_null
+      - name: edition_year
+        description: Year of the festival edition.
+        data_tests:
+          - not_null
+      - name: vendor_category
+        description: Category of the vendor (food, drinks, merch, services).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["food", "drinks", "merch", "services"]
+              config:
+                severity: warn
+      - name: purchases
+        description: Number of completed purchases in this festival edition and vendor category.
+        data_tests:
+          - not_null
+      - name: total_spend
+        description: Sum of completed purchase amounts in this festival edition and vendor category, in dollars.
+        data_tests:
+          - not_null

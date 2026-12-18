@@ -87,8 +87,10 @@ The `relationships` test now passes with 0 failing rows (309 repaired, 0 still o
 
 ## 5. Answers from spend_by_vendor_category
 
-- At Tidal Bloom 2026, the vendor category with the highest spend, and the amount: vendor_category = merch ; total spend = $354,265, defining spend as all purchases, payment_status IN 'refunded', 'completed'. If only 'completed' status is considered, merch | $345,905 and Neon Pines 2026 | $428,936.
+- At Tidal Bloom 2026, the vendor category with the highest spend, and the amount:
+    - Answer: vendor_category = merch, with a total of 6,713 purchases and merch category total spend = $345,905; since only 'completed' status is considered as defined by business.
 
+        - note: If both purchase_status would be considered total spend = $354,265, defining spend as all purchases, payment_status IN 'refunded', 'completed'.
     ```sql
     SELECT
         v.vendor_category,
@@ -103,7 +105,10 @@ The `relationships` test now passes with 0 failing rows (309 repaired, 0 still o
     ORDER BY total_spend DESC
     LIMIT 1;
     ```
-    - The festival edition with the lowest total spend, and the amount: `festival_edition` field lives in the `dim_festivals` table; thus, the `fct_purchases` schema built needs to be joined to that table on `festival_id`.
+- The festival edition with the lowest total spend, and the amount:
+    - Answer: Neon Pines 2026 | $428,936.
+
+        - `festival_edition` field lives in the `dim_festivals` table; thus, the `fct_purchases` schema built needs to be joined to that table on `festival_id`.
 
 - **code method:**
 
@@ -765,3 +770,11 @@ SELECT
 **Result:** 0 missing, 0 extra, 0 test rows leaked. The fact table equals raw minus test transactions (312,251 − 19 = 312,232).
 
 [↩ Back to Problems table](#1-problems-in-the-raw-data)
+
+### Final dbt build results before zip:
+
+```bash
+Finished 'build' with 1 warning for target 'dev' [19.6s]
+Processed: 16 models | 103 tests
+Summary: 119 total | 118 success | 1 warn
+```
